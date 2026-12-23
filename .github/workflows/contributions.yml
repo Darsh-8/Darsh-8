@@ -1,0 +1,28 @@
+# Redraws contributions.svg every morning. This file belongs at .github/workflows/contributions.yml
+name: Update contribution graph
+on:
+  schedule:
+    - cron: '17 1 * * *' # 06:47 in India
+  workflow_dispatch: # the "Run workflow" button
+  push:
+    paths: ['.github/workflows/contributions.yml', 'contributions.mjs']
+concurrency: contributions # one run at a time
+permissions:
+  contents: write
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }} # the newest commit, not the one that started the run
+      - run: node contributions.mjs
+        env:
+          TOKEN: ${{ secrets.CONTRIBUTIONS_TOKEN || github.token }}
+      - name: Save the picture if it changed
+        run: |
+          git diff --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -am 'Update contribution graph'
+          git push
