@@ -32,3 +32,7 @@ Some I built on my own, some with other people. ClaimFlow and MedX are team proj
 **Backend and cloud:** Python, FastAPI, Django, PostgreSQL, Redis, Docker, AWS
 
 **AWS certified:** [Machine Learning Engineer, Associate](https://www.credly.com/badges/6076d702-4e53-4783-a98a-551844c5d818/public_url) and [AI Practitioner](https://www.credly.com/badges/6a21953e-344b-4e13-bfd8-551fdfec5a72/public_url)
+
+### My last year on GitHub
+
+<img src="contributions.svg" width="100%" alt="A graph of my GitHub contributions in the last year, one square for each day">
